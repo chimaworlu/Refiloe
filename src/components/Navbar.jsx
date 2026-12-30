@@ -163,7 +163,7 @@ export default function Navbar() {
           {/* Bottom LinkedIn */}
           <div className="mobile-nav-item flex justify-center pb-4">
             <a
-              href="https://www.linkedin.com"
+              href="https://www.linkedin.com/in/refiloe-rhenolda-cherane-580295226/?lipi=urn%3Ali%3Apage%3Ad_flagship3_messaging_conversation_detail%3BJ8mdejnrQKaD45MOnHm1sQ%3D%3D"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2.5 rounded-lg bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
