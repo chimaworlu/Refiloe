@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 const navLinks = [
@@ -11,6 +12,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuOverlayRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -27,6 +29,44 @@ export default function Navbar() {
       document.body.style.overflow = '';
     };
   }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen || !menuOverlayRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        menuOverlayRef.current,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.4, ease: 'power2.out' }
+      );
+      gsap.fromTo(
+        '.mobile-nav-item',
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 0.45,
+          stagger: 0.06,
+          delay: 0.08,
+          ease: 'power2.out',
+        }
+      );
+    }, menuOverlayRef);
+
+    return () => ctx.revert();
+  }, [menuOpen]);
+
+  const closeMenu = () => {
+    if (!menuOverlayRef.current) {
+      setMenuOpen(false);
+      return;
+    }
+    gsap.to(menuOverlayRef.current, {
+      opacity: 0,
+      duration: 0.3,
+      ease: 'power2.inOut',
+      onComplete: () => setMenuOpen(false),
+    });
+  };
 
   return (
     <>
@@ -77,12 +117,15 @@ export default function Navbar() {
 
       {/* Full-Screen Mobile Menu */}
       {menuOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-between bg-[#04234B] px-6 py-6 text-white md:hidden">
+        <div
+          ref={menuOverlayRef}
+          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#04234B] px-6 py-6 text-white md:hidden"
+        >
           {/* Top Bar */}
           <div className="flex items-center justify-between">
             <a
               href="#home"
-              onClick={() => setMenuOpen(false)}
+              onClick={closeMenu}
               className="flex items-center transition-opacity hover:opacity-85"
               aria-label="Refiloe Cherane Home"
             >
@@ -94,7 +137,7 @@ export default function Navbar() {
             </a>
             <button
               type="button"
-              onClick={() => setMenuOpen(false)}
+              onClick={closeMenu}
               className="p-1.5 text-white rounded-md hover:bg-white/10 transition-colors cursor-pointer"
               aria-label="Close navigation menu"
             >
@@ -105,10 +148,10 @@ export default function Navbar() {
           {/* Center Links */}
           <ul className="flex flex-col items-center gap-7">
             {navLinks.map((link) => (
-              <li key={link.href}>
+              <li key={link.href} className="mobile-nav-item">
                 <a
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={closeMenu}
                   className="text-2xl font-bold tracking-tight text-white/90 transition-colors hover:text-white"
                 >
                   {link.label}
@@ -118,7 +161,7 @@ export default function Navbar() {
           </ul>
 
           {/* Bottom LinkedIn */}
-          <div className="flex justify-center pb-4">
+          <div className="mobile-nav-item flex justify-center pb-4">
             <a
               href="https://www.linkedin.com"
               target="_blank"

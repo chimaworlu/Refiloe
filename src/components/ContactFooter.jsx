@@ -39,7 +39,13 @@ export default function ContactFooter() {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const state = { y: window.scrollY };
+    gsap.to(state, {
+      y: 0,
+      duration: 1.05,
+      ease: 'power3.inOut',
+      onUpdate: () => window.scrollTo(0, state.y),
+    });
   };
 
   return (
@@ -143,10 +149,10 @@ export default function ContactFooter() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/20 cursor-pointer"
+            className="group inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-white transition-all duration-200 hover:bg-white/20 active:scale-95 cursor-pointer"
           >
             <span>Back to top</span>
-            <ChevronUp className="h-3.5 w-3.5" />
+            <ChevronUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
           </button>
         </div>
       </div>
