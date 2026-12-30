@@ -9,7 +9,7 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuOverlayRef = useRef(null);
@@ -80,6 +80,12 @@ export default function Navbar() {
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 md:px-10">
           <a
             href="#home"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('#home');
+              }
+            }}
             className="flex items-center transition-opacity hover:opacity-85"
             aria-label="Refiloe Cherane Home"
           >
@@ -95,6 +101,12 @@ export default function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate(link.href);
+                    }
+                  }}
                   className="text-sm font-medium text-white/85 transition-colors duration-200 hover:text-white"
                 >
                   {link.label}
@@ -125,7 +137,13 @@ export default function Navbar() {
           <div className="flex items-center justify-between">
             <a
               href="#home"
-              onClick={closeMenu}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('#home');
+                }
+                closeMenu();
+              }}
               className="flex items-center transition-opacity hover:opacity-85"
               aria-label="Refiloe Cherane Home"
             >
